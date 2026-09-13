@@ -8,7 +8,7 @@ export function NetworkHeader() {
                 <Unredacted>
                     Region: UNKNOWN - Last ping: South Asia Node
                 </Unredacted>
-                <Unredacted>AUTH CODE: 3F29-XQ91-ZL7A-F81C</Unredacted>
+                <Unredacted>AUTH CODE: 3S2S-DS91-DL7S-M81S</Unredacted>
             </div>
 
             <Seperator />

@@ -28,26 +28,36 @@ export function PageLayout({
     })();
 
     return (
-        <main className="h-full max-w-5xl flex flex-row courier-new">
-            <main className="h-full max-w-4xl w-4xl flex flex-row gap-4 courier-new">
-                <div className="flex flex-row gap-1.5">
+        <main className="min-h-screen w-full flex justify-center courier-new">
+            <div className="w-full max-w-5xl flex flex-row">
+                <div className="flex flex-row gap-1.5 shrink-0">
                     <div className="w-1 bg-redaction opacity-75" />
                     <div className="w-1 bg-redaction opacity-95" />
                 </div>
-                <div className="flex-1 flex flex-col gap-4 py-4 px-2">
-                    {children}
-                    <Seperator className="-px-2" />
-                    <div className="uppercase flex flex-row justify-between border-foreground/70">
-                        <Unredacted>File: 17D01O05B-24R51L66N</Unredacted>
-                        <Unredacted>{`Page: ${pageName}`}</Unredacted>
+
+                <div className="flex-1 min-w-0 flex flex-col">
+                    <div className="flex-1 flex flex-col gap-2 py-4 px-4">
+                        {children}
+
+                        <Seperator />
+
+                        <div className="uppercase flex flex-col sm:flex-row justify-between">
+                            <Unredacted>File: 17D01O05B-24R51L66N</Unredacted>
+
+                            <Unredacted>{`Page: ${pageName}`}</Unredacted>
+                        </div>
                     </div>
                 </div>
-                <div className="flex flex-row gap-1.5">
-                    <div className="w-1 bg-redaction opacity-75" />
-                    <div className="w-1 bg-redaction opacity-95" />
+
+                <div className="flex flex-row shrink-0">
+                    <div className="flex flex-row gap-1.5">
+                        <div className="w-1 bg-redaction opacity-75" />
+                        <div className="w-1 bg-redaction opacity-95" />
+                    </div>
+
+                    <Navbar />
                 </div>
-            </main>
-            <Navbar />
+            </div>
         </main>
     );
 }
