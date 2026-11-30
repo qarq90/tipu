@@ -14,7 +14,7 @@ export const networkChannels = [
     {
         name: "Mail",
         desc: "Send encrypted messages to operative.",
-        url: "mailto:wetworksspectre@gmail.com",
+        url: "mailto:tipuqureshi@proton.me",
         icon: MdMail,
         isRedacted: false,
     },
@@ -49,7 +49,7 @@ export const networkChannels = [
     {
         name: "Reddit",
         desc: "Field reports and intelligence posts.",
-        url: "https://www.reddit.com/u/WetWorksSpectre05/s/v6eEyNVr9I",
+        url: "https://www.reddit.com/user/tipuqureshi/",
         icon: FaReddit,
         isRedacted: false,
     },
