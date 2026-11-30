@@ -10,24 +10,24 @@ export function Archive({ project }: { project: ArchivedProject }) {
     return (
         <div className="flex flex-col gap-2">
             {project.isRedacted ? (
-                <div className="bg-redaction opacity-95 text-background text-2xl text-center flex justify-center items-center tracking-widest h-48 w-full mb-1 cursor-not-allowed">
+                <div className="bg-redaction opacity-95 text-background text-center flex justify-center items-center tracking-widest aspect-[2/1] w-full mb-1 cursor-not-allowed text-xl @sm:text-2xl" role="img" aria-label="Classified image">
                     [CLASSIFIED IMAGE]
                 </div>
             ) : (
-                <div className="relative w-full h-48 mb-1">
+                <div className="relative w-full aspect-[2/1] mb-1">
                     <Image
                         src={project.img}
-                        alt="archive-ss"
+                        alt={`${project.name} screenshot`}
                         fill
+                        sizes="(min-width: 120rem) 36rem, (min-width: 64rem) 28rem, (min-width: 48rem) 45vw, 100vw"
                         className="object-cover grayscale"
-                        loading="eager"
                     />
                 </div>
             )}
 
             {project.isRedacted ? (
                 <>
-                    <div className="bg-redaction opacity-95 text-background text-center flex justify-center items-center tracking-widest h-6 w-full mt-1 cursor-not-allowed text-xl">
+                    <div className="bg-redaction opacity-95 text-background text-center flex justify-center items-center tracking-widest min-h-6 w-full mt-1 cursor-not-allowed text-base @sm:text-xl">
                         [CLASSIFIED TITLE]
                     </div>
                     <Redacted characters={325} />
@@ -40,14 +40,15 @@ export function Archive({ project }: { project: ArchivedProject }) {
             )}
 
             {project.isRedacted ? (
-                <div className="bg-redaction opacity-95 text-background text-center flex justify-center items-center tracking-widest h-6 w-2/3 mt-1 cursor-not-allowed">
+                <div className="bg-redaction opacity-95 text-background text-center flex justify-center items-center tracking-widest min-h-6 w-full @sm:w-2/3 mt-1 cursor-not-allowed">
                     [ACCESS RESTRICTED]
                 </div>
             ) : (
                 <Link
                     href={project.link}
                     target="_blank"
-                    className="self-start"
+                    rel="noopener noreferrer"
+                    className="self-start inline-flex items-center min-h-11"
                 >
                     <Unredacted className="uppercase">
                         Open Archive &gt;

@@ -2,11 +2,33 @@
 
 @import "tailwindcss";
 
+/*
+ * Breakpoints (viewport, i.e. "window size classes"):
+ *   base   0–639px    compact   phones, folded foldables
+ *   sm     640px+     medium    large phones landscape, small tablets
+ *   md     768px+     expanded  tablets, unfolded foldables -> side navbar
+ *   lg     1024px+    desktop   laptops
+ *   xl     1280px+    desktop   PCs
+ *   tv     1920px+    large     TVs / large monitors -> 10-foot "lean-back" scale
+ *
+ * Components inside the page use container queries (@container on the
+ * content column) so they react to the space they actually get, not the
+ * window width (the side navbar eats ~11rem from md upward).
+ */
+@theme {
+    --breakpoint-tv: 120rem;
+}
+
 :root {
     --background: #ffffff;
     --foreground: #262626;
 
     --redaction: #1a1c1e;
+
+    --focus-ring: #dc2626;
+
+    /* The paper-document look is intentionally light-only for now. */
+    color-scheme: light;
 }
 
 @theme inline {
@@ -25,6 +47,25 @@
     }
 }
 
+/* ---------- Fluid foundation ---------- */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Everything (Tailwind spacing, text, max-widths) is rem-based, so the
+       root size is the one knob that scales the whole page. */
+    font-size: 100%;
+}
+
+/* Large display / TV: scale the whole UI up for viewing distance.
+   `pointer: none` catches remote-only browsers that report a smaller
+   CSS width (many TVs report 960–1280px at a high device-pixel ratio). */
+@media (min-width: 120rem), (pointer: none) {
+    html {
+        font-size: clamp(18px, calc(0.75vw + 4px), 32px);
+    }
+}
+
 *::selection {
     background: transparent;
 }
@@ -33,7 +74,43 @@ body {
     background: var(--background);
     color: var(--foreground);
     font-family: Arial, Helvetica, sans-serif;
+
+    /* Notches / rounded corners on phones (requires viewport-fit=cover). */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+        env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
+
+/* 10-foot UI: keep content inside the TV overscan-safe area (~5%). */
+@media (min-width: 120rem), (pointer: none) {
+    body {
+        padding: max(5vh, env(safe-area-inset-top))
+            max(5vw, env(safe-area-inset-right))
+            max(5vh, env(safe-area-inset-bottom))
+            max(5vw, env(safe-area-inset-left));
+    }
+}
+
+img,
+video,
+svg {
+    max-width: 100%;
+}
+
+/* ---------- Focus (keyboard, D-pad, remote) ---------- */
+
+:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+}
+
+@media (min-width: 120rem), (pointer: none) {
+    :focus-visible {
+        outline-width: 5px;
+        outline-offset: 5px;
+    }
+}
+
+/* ---------- Typography helpers ---------- */
 
 .bebas-neue {
     font-family: "Bebas Neue", serif;
@@ -60,4 +137,17 @@ body {
 
 .animate-shrink-width {
     animation: shrinkWidth 2s ease-in-out forwards;
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

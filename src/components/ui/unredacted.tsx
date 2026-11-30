@@ -25,7 +25,7 @@ export function Unredacted({ children, className }: UnredactedProps) {
             <span
                 style={{
                     backgroundImage:
-                        "linear-gradient(to right, #1a1c1e 50%, transparent 50%)",
+                        "linear-gradient(to right, var(--redaction) 50%, transparent 50%)",
                     backgroundSize: "200% 100%",
                     backgroundPosition: mounted ? "0% 0%" : "100% 0%",
                     transition: "background-position 2s ease-in-out",

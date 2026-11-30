@@ -1,6 +1,10 @@
 export function Redacted({ characters }: Readonly<{ characters: number }>) {
     return (
-        <span className="break-all align-baseline">
+        <span
+            className="break-all align-baseline"
+            role="img"
+            aria-label="redacted"
+        >
             {Array(characters)
                 .fill(null)
                 .map((_, i) => (
